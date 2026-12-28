@@ -12,24 +12,20 @@
   <a href="https://github.com/ati1993de/vargamesh-desktop/releases/latest"><img alt="Latest release" src="https://img.shields.io/github/v/release/ati1993de/vargamesh-desktop?display_name=tag&sort=semver"></a>
   <a href="LICENSE"><img alt="License" src="https://img.shields.io/badge/license-MIT-blue.svg"></a>
   <img alt="Platform" src="https://img.shields.io/badge/platform-Windows%20x64%20%7C%20macOS-0078D6">
-  <img alt="Core" src="https://img.shields.io/badge/VargaMesh%20Core-v0.3.0-00bfe8">
+  <img alt="Core" src="https://img.shields.io/badge/VargaMesh%20Core-v0.3.3-00bfe8">
 </p>
 
 VargaMesh Desktop is the graphical full-node client for running a local VargaMesh node and managing a self-custody VMESH wallet on supported desktop platforms. It is an Electron interface around the real **VargaMesh Core** daemon: private keys, signing, blockchain validation and P2P networking remain inside Core.
 
-> **Current public release:** `v0.7.2` · [Download the verified release](https://github.com/ati1993de/vargamesh-desktop/releases/tag/v0.7.2)
-> **Platforms:** Windows 10/11 x64 · macOS Intel x86_64 · macOS Apple Silicon arm64
-> **Bundled Core:** `VargaMesh Core v0.3.0`
+> **Desktop source:** v0.7.3 · [Latest published downloads](https://github.com/ati1993de/vargamesh-desktop/releases/latest)
+>
+> **Bundled Core:** VargaMesh Core v0.3.3
 
-## v0.7.2 – VargaMesh Core v0.3.0 integration (23 October 2026)
+## v0.7.3 – Core security and startup reliability (28 December 2026)
 
-- Windows x64 Setup installer and extracted Portable ZIP now ship the official **VargaMesh Core v0.3.0** runtime. Native macOS Intel x64 and Apple Silicon arm64 DMG/ZIP packages ship their matching Core v0.3.0 archives.
-- Release builds verify pinned Core archive SHA-256 values before extraction, check the binary version and verify packaged runtime/checksums before publication.
-- Core v0.3.0 includes **five Mainnet fixed-seed P2P fallback peers**, the read-only `getvmeshminingstatus` RPC, diagnostic `checkvmeshauxpow` RPC, and ASERT/AuxPoW hardening. These Core RPCs are not new Desktop UI buttons.
-- This is a **non-consensus update**: no hard fork, no Mainnet reset, no address or port changes, no wallet conversion and no changes to signing or Desktop key handling.
-- Existing `vargamesh.conf` is not overwritten. Fresh Desktop configurations include five documented bootstrap addresses. Existing wallets, chainstate, contacts and preferences remain in their normal user data directories.
-
-See [Core v0.3.0 release notes](https://github.com/ati1993de/vargamesh-core/releases/tag/v0.3.0). Back up your wallet before upgrading; if you independently run an older daemon against the same data directory, stop it cleanly first.
+- Packages include [Core v0.3.3](https://github.com/ati1993de/vargamesh-core/releases/tag/v0.3.3) with the P2P transaction announcement fix.
+- Desktop reports process launch failures promptly and allows another start attempt.
+- Back up your wallet and cleanly stop any separate node using the same data directory before upgrading. Existing configuration files are retained.
 
 ## v0.7.1 – Startup refresh hotfix
 
@@ -86,7 +82,7 @@ The v0.6.0 release includes:
 
 - native **Intel x86_64** Desktop build
 - native **Apple Silicon arm64** Desktop build
-- matching official VargaMesh Core v0.2.0 runtime for each architecture
+- matching official VargaMesh Core v0.3.3 runtime for each architecture
 - macOS `.dmg` and `.zip` packages
 - native Core data directory at `~/Library/Application Support/VargaMesh`
 - platform-aware Core executable selection (`vargameshd.exe` on Windows, `vargameshd` on macOS)
@@ -128,12 +124,12 @@ Use the official GitHub Releases page:
 Release assets:
 
 ```text
-VargaMesh-Desktop-v0.7.2-Windows-x64-Setup.exe
-VargaMesh-Desktop-v0.7.2-Windows-x64-Portable.zip
-VargaMesh-Desktop-v0.7.2-macOS-x64.dmg
-VargaMesh-Desktop-v0.7.2-macOS-x64.zip
-VargaMesh-Desktop-v0.7.2-macOS-arm64.dmg
-VargaMesh-Desktop-v0.7.2-macOS-arm64.zip
+VargaMesh-Desktop-v0.7.3-Windows-x64-Setup.exe
+VargaMesh-Desktop-v0.7.3-Windows-x64-Portable.zip
+VargaMesh-Desktop-v0.7.3-macOS-x64.dmg
+VargaMesh-Desktop-v0.7.3-macOS-x64.zip
+VargaMesh-Desktop-v0.7.3-macOS-arm64.dmg
+VargaMesh-Desktop-v0.7.3-macOS-arm64.zip
 
 SHA256SUMS
 SHA256SUMS-macOS-x64
@@ -217,7 +213,7 @@ Verify the published SHA-256 checksum before running downloads. Extract the Wind
 
 - Intel x86_64 DMG and ZIP packages
 - Apple Silicon arm64 DMG and ZIP packages
-- native macOS VargaMesh Core v0.3.0 runtime
+- native macOS VargaMesh Core v0.3.3 runtime
 - native Core data directory under `~/Library/Application Support/VargaMesh`
 - menu-bar/tray-compatible background behavior through Electron
 - macOS builds verified separately for Intel and Apple Silicon
@@ -347,8 +343,8 @@ Before importing private keys, restoring wallets or performing legacy migration,
 PowerShell example:
 
 ```powershell
-Get-FileHash .\VargaMesh-Desktop-v0.7.2-Windows-x64-Setup.exe -Algorithm SHA256
-Get-FileHash .\VargaMesh-Desktop-v0.7.2-Windows-x64-Portable.zip -Algorithm SHA256
+Get-FileHash .\VargaMesh-Desktop-v0.7.3-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\VargaMesh-Desktop-v0.7.3-Windows-x64-Portable.zip -Algorithm SHA256
 ```
 
 Compare the resulting values with `SHA256SUMS` from the same GitHub release.
@@ -388,8 +384,8 @@ npm run build:linux-wine
 The build script downloads the official VargaMesh Core Windows x64 release, preserves its complete runtime directory, performs project checks and builds:
 
 ```text
-dist/VargaMesh-Desktop-v0.7.2-Windows-x64-Setup.exe
-dist/VargaMesh-Desktop-v0.7.2-Windows-x64-Portable.zip
+dist/VargaMesh-Desktop-v0.7.3-Windows-x64-Setup.exe
+dist/VargaMesh-Desktop-v0.7.3-Windows-x64-Portable.zip
 dist/SHA256SUMS
 ```
 

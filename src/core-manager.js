@@ -118,10 +118,17 @@ class CoreManager {
     }
     this.ownsProcess = true;
     const launched = this.child;
+    let launchError;
     launched.once("error", err => {
+      if (!launched.pid && this.child === launched) {
+        launchError = err;
+        this.child = null;
+        this.ownsProcess = false;
+      }
       this.writeDiagnostic("core-process-error", { message: String(err?.message || err), code: err?.code || null });
     });
     launched.once("exit", (code, signal) => {
+      if (this.child !== launched) return;
       this.lastExit = {
         code,
         signal,
@@ -129,13 +136,15 @@ class CoreManager {
         at: new Date().toISOString()
       };
       this.writeDiagnostic("core-exit", this.lastExit);
-      if (this.child === launched) this.child = null;
+      this.child = null;
       this.ownsProcess = false;
     });
 
     const deadline = Date.now() + 75_000;
     while (Date.now() < deadline) {
-      if (await this.isRpcReady()) return { running: true, external: false };
+      const ready = await this.isRpcReady();
+      if (launchError) throw launchError;
+      if (ready && this.child === launched) return { running: true, external: false };
       if (!this.child) {
         const suffix = this.lastExit
           ? ` Exit code: ${this.lastExit.code ?? "null"}${this.lastExit.hint ? ` (${this.lastExit.hint})` : ""}.`

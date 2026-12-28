@@ -4,8 +4,8 @@ set -euo pipefail
 ROOT="$(cd "$(dirname "${BASH_SOURCE[0]}")/.." && pwd)"
 DEST="$ROOT/resources/core"
 REPO="ati1993de/vargamesh-core"
-TAG="v0.3.0"
-ASSET="vargamesh-core-0.3.0-windows-x86_64.zip"
+TAG="v0.3.3"
+ASSET="vargamesh-core-0.3.3-windows-x86_64.zip"
 
 mkdir -p "$DEST"
 

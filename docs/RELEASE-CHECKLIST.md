@@ -52,12 +52,12 @@ Use this checklist before publishing a VargaMesh Desktop release.
 - cached/stale quote is visibly identified
 - market regression tests pass without live network access
 
-## Core v0.3.0 packaging
+## Core v0.3.3 packaging
 
 - correct Windows x64, macOS Intel and macOS ARM Core artifacts are downloaded
 - release archives pass the pinned SHA-256 validation in `resources/core-release.json`
-- bundled node and CLI versions are verified as v0.3.0
-- Windows portable ZIP contains the official v0.3.0 daemon/CLI
+- bundled node and CLI versions are verified as v0.3.3
+- Windows portable ZIP contains the official v0.3.3 daemon/CLI
 - stale v0.2.0 binaries never get reused
 - pre-existing wallet data, blockchain files and user configuration remain untouched
 - Windows and macOS checksum manifests validate the complete package set

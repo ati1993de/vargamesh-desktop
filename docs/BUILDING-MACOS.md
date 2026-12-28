@@ -1,7 +1,7 @@
 # Building VargaMesh Desktop on macOS
 
-VargaMesh Desktop v0.7.2 adds native macOS packaging for both supported Mac
-CPU families while continuing to use the official VargaMesh Core v0.3.0
+VargaMesh Desktop v0.7.3 provides native macOS packaging for both supported Mac
+CPU families while continuing to use the official VargaMesh Core v0.3.3
 runtime.
 
 ## Architectures
@@ -18,7 +18,7 @@ architecture.
 - Node.js 22+
 - npm
 - Xcode Command Line Tools
-- official VargaMesh Core v0.3.0 macOS archive for the target architecture
+- official VargaMesh Core v0.3.3 macOS archive for the target architecture
 
 Install Xcode Command Line Tools when needed:
 
@@ -71,8 +71,8 @@ npm run dist:mac:x64
 Expected release artifacts:
 
 ```text
-VargaMesh-Desktop-v0.7.2-macOS-x64.dmg
-VargaMesh-Desktop-v0.7.2-macOS-x64.zip
+VargaMesh-Desktop-v0.7.3-macOS-x64.dmg
+VargaMesh-Desktop-v0.7.3-macOS-x64.zip
 ```
 
 ## Build Apple Silicon
@@ -86,8 +86,8 @@ npm run dist:mac:arm64
 Expected release artifacts:
 
 ```text
-VargaMesh-Desktop-v0.7.2-macOS-arm64.dmg
-VargaMesh-Desktop-v0.7.2-macOS-arm64.zip
+VargaMesh-Desktop-v0.7.3-macOS-arm64.dmg
+VargaMesh-Desktop-v0.7.3-macOS-arm64.zip
 ```
 
 ## Core data directory
@@ -103,7 +103,7 @@ separate from Core wallet/blockchain data.
 
 ## Signing and notarization
 
-The initial public macOS v0.7.2 builds are unsigned and not Apple-notarized.
+The macOS v0.7.3 builds are unsigned and not Apple-notarized.
 macOS Gatekeeper may therefore warn or block a first launch.
 
 A polished public macOS release should be signed with an Apple Developer ID
@@ -113,7 +113,7 @@ step and does not change VargaMesh consensus or wallet formats.
 ## CI
 
 `.github/workflows/desktop-ci-release.yml` builds both architectures on native GitHub
-macOS runners, downloads the matching official VargaMesh Core v0.3.0 runtime,
+macOS runners, downloads the matching official VargaMesh Core v0.3.3 runtime,
 runs source checks, builds DMG/ZIP artifacts and verifies that the packaged Core
 binary has the expected architecture.
 

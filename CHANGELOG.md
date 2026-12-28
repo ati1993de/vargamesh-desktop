@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.7.3] - 2026-12-28
+
+- Bundle Core v0.3.3 for Windows and macOS and update Electron and wallet dependencies.
+- Clear failed launch state promptly and test retries with an external Core node.
+- Enforce Windows archive verification and check packaged Mac architectures.
+
 ## [0.7.2] - 2026-10-23
 
 ### Changed
