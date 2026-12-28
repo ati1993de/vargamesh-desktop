@@ -134,7 +134,7 @@ jobs:
             electron_arch: x64
             core_arch: x86_64
           - label: Apple Silicon arm64
-            runner: macos-15
+            runner: macos-26
             electron_arch: arm64
             core_arch: arm64
 

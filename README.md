@@ -82,7 +82,7 @@ The v0.6.0 release includes:
 
 - native **Intel x86_64** Desktop build
 - native **Apple Silicon arm64** Desktop build
-- matching official VargaMesh Core v0.3.3 runtime for each architecture
+- matching official VargaMesh Core v0.2.0 runtime for each architecture
 - macOS `.dmg` and `.zip` packages
 - native Core data directory at `~/Library/Application Support/VargaMesh`
 - platform-aware Core executable selection (`vargameshd.exe` on Windows, `vargameshd` on macOS)
