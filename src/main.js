@@ -44,8 +44,13 @@ let notifier = null;
 let sendInFlight = false;
 
 const EXTERNAL_ALLOWLIST = new Set([
-  "https://vargacoin.com/",
-  "https://mempool.vargacoin.com/",
+  "https://vargamesh.com/",
+  "https://mempool.vargamesh.com/",
+  "https://mininghashpool.com/connect/",
+  "https://mergedsolo.vargamesh.com/",
+  "https://vargamesh.com/mining.html",
+  "https://mininghashrent.de/",
+  "https://hashrate.powermining.io/?ref=X1DYTE4J",
   "https://github.com/ati1993de/vargamesh-core",
   "https://github.com/ati1993de/vargamesh-core/releases",
   "https://github.com/ati1993de/vargamesh-desktop",

@@ -16,15 +16,18 @@
       </div>
 
       <nav class="nav" aria-label="Main navigation" data-i18n-aria-label="main_navigation">
-        <button class="nav-item active" data-view="dashboard"><span>⌂</span><b data-i18n="nav_dashboard">Übersicht</b></button>
-        <button class="nav-item" data-view="wallet"><span>◫</span><b data-i18n="nav_wallet">Wallet</b></button>
-        <button class="nav-item" data-view="send"><span>↗</span><b data-i18n="nav_send">Senden</b></button>
-        <button class="nav-item" data-view="receive"><span>↙</span><b data-i18n="nav_receive">Empfangen</b></button>
-        <button class="nav-item" data-view="transactions"><span>≡</span><b data-i18n="nav_transactions">Transaktionen</b></button>
-        <button class="nav-item" data-view="contacts"><span>◎</span><b data-i18n="nav_contacts">Adressbuch</b></button>
-        <button class="nav-item" data-view="vmt"><span>◈</span><b data-i18n="nav_tokens">Tokens</b></button>
-        <button class="nav-item" data-view="node"><span>⧉</span><b data-i18n="nav_node">Node</b></button>
-        <button class="nav-item" data-view="settings"><span>⚙</span><b data-i18n="nav_settings">Einstellungen</b></button>
+        <span class="nav-group-label" data-i18n="nav_group_wallet">WALLET</span>
+        <button class="nav-item active" data-view="dashboard" data-i18n-aria-label="nav_dashboard" aria-current="page"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='3' y='3' width='8' height='8' rx='2'/><rect x='13' y='3' width='8' height='5' rx='2'/><rect x='13' y='10' width='8' height='11' rx='2'/><rect x='3' y='13' width='8' height='8' rx='2'/></svg><b data-i18n="nav_dashboard">Übersicht</b></button>
+        <button class="nav-item" data-view="wallet" data-i18n-aria-label="nav_wallet"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='3' y='5' width='18' height='14' rx='3'/><path d='M16 10h5v5h-5a2.5 2.5 0 010-5z'/></svg><b data-i18n="nav_wallet">Wallet</b></button>
+        <button class="nav-item" data-view="send" data-i18n-aria-label="nav_send"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M4 20 20 4M8 4h12v12'/></svg><b data-i18n="nav_send">Senden</b></button>
+        <button class="nav-item" data-view="receive" data-i18n-aria-label="nav_receive"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M20 4 4 20M4 8v12h12'/></svg><b data-i18n="nav_receive">Empfangen</b></button>
+        <button class="nav-item" data-view="transactions" data-i18n-aria-label="nav_transactions"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M3 7h15m-4-4 4 4-4 4M21 17H6m4-4-4 4 4 4'/></svg><b data-i18n="nav_transactions">Transaktionen</b></button>
+        <button class="nav-item" data-view="contacts" data-i18n-aria-label="nav_contacts"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x='4' y='3' width='16' height='18' rx='3'/><circle cx='12' cy='10' r='3'/><path d='M7 17a5 5 0 0110 0'/></svg><b data-i18n="nav_contacts">Adressbuch</b></button>
+        <button class="nav-item" data-view="vmt" data-i18n-aria-label="nav_tokens"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='m12 2 10 5v10l-10 5-10-5V7zM2 7l10 5 10-5m-10 5v10'/></svg><b data-i18n="nav_tokens">Tokens</b></button>
+        <span class="nav-group-label" data-i18n="nav_group_network">NETZWERK</span>
+        <button class="nav-item" data-view="mining" data-i18n-aria-label="nav_mining"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M3 21 15 9M9 3a12 12 0 0112 12M9 3l3 5 5 5 4 2'/></svg><b data-i18n="nav_mining">Mining</b></button>
+        <button class="nav-item" data-view="node" data-i18n-aria-label="nav_node"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx='5' cy='6' r='3'/><circle cx='19' cy='6' r='3'/><circle cx='12' cy='19' r='3'/><path d='m7.5 8.5 3 7.5m6-7.5-3 7.5M8 6h8'/></svg><b data-i18n="nav_node">Node</b></button>
+        <button class="nav-item" data-view="settings" data-i18n-aria-label="nav_settings"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx='12' cy='12' r='4'/><path d='M12 2v3m0 14v3M2 12h3m14 0h3M5 5l2 2m10 10 2 2m0-14-2 2M7 17l-2 2'/></svg><b data-i18n="nav_settings">Einstellungen</b></button>
       </nav>
 
       <div class="sidebar-status">
@@ -52,21 +55,21 @@
       </section>
 
       <section class="view active" id="view-dashboard">
-        <div class="hero-card">
-          <div class="hero-copy">
-            <div class="eyebrow" data-i18n="fullnode_wallet">FULL NODE WALLET</div>
-            <h2 data-i18n="hero_title">Deine VMESH. Dein Node. Deine Schlüssel.</h2>
-            <p data-i18n="hero_text">VargaMesh Desktop verbindet die grafische Wallet direkt mit deinem lokalen VargaMesh Core. Keine Cloud-Wallet, kein Custody-Dienst.</p>
+        <div class="hero-card portfolio-hero">
+          <div class="portfolio-copy">
+            <div class="portfolio-kicker"><span class="portfolio-dot"></span><span data-i18n="wallet_ready">Lokale Wallet</span><span class="portfolio-sep">/</span><span data-i18n="portfolio_label">VERFÜGBARES VMESH-GUTHABEN</span></div>
+            <div class="portfolio-value"><strong id="dashBalance">—</strong><button class="portfolio-privacy" id="balancePrivacyBtn" data-i18n-title="balance_privacy" data-i18n-aria-label="balance_privacy" type="button" aria-pressed="false"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" aria-hidden="true"><path d="M2 12s4-6 10-6 10 6 10 6-4 6-10 6S2 12 2 12Z"/><circle cx="12" cy="12" r="2.8"/></svg></button></div>
+            <div class="portfolio-sub"><span id="dashWalletValue">—</span><span id="dashUnconfirmed">—</span></div>
             <div class="hero-actions">
               <button class="btn primary" data-goto="receive" data-i18n="receive_vmesh">VMESH empfangen</button>
               <button class="btn secondary" data-goto="send" data-i18n="send_vmesh">VMESH senden</button>
+              <button class="btn ghost portfolio-ghost" data-goto="wallet" data-i18n="wallet_management">Wallet-Verwaltung</button>
             </div>
           </div>
-          <img src="../../assets/vmesh_coin.png" alt="VMESH coin" class="hero-coin">
+          <div class="portfolio-brand"><img src="../../assets/vmesh_coin.png" alt="VMESH" class="portfolio-coin"><div><strong>VMESH</strong><small data-i18n="dashboard_subtitle">Lokal signiert. Du kontrollierst deine Schlüssel.</small></div></div>
         </div>
 
-        <div class="metric-grid">
-          <article class="metric-card"><span data-i18n="balance">Guthaben</span><strong id="dashBalance">—</strong><small id="dashWalletValue">—</small><small id="dashUnconfirmed">—</small></article>
+        <div class="metric-grid dashboard-metrics">
           <article class="metric-card"><span data-i18n="market_price">VMESH/USDT Preis</span><strong id="dashMarketPrice">—</strong><small id="dashMarketMeta">—</small></article>
           <article class="metric-card"><span data-i18n="block_height">Blockhöhe</span><strong id="dashBlocks">—</strong><small id="dashHeaders">—</small></article>
           <article class="metric-card"><span data-i18n="sync">Synchronisation</span><strong id="dashSync">—</strong><div class="progress"><i id="syncBar"></i></div></article>
@@ -79,7 +82,7 @@
             <div id="recentTransactions" class="transaction-list empty-state" data-i18n="no_transactions">Noch keine Transaktionen geladen.</div>
           </section>
           <section class="panel">
-            <div class="panel-head"><div><span class="eyebrow" data-i18n="network_health">NETZWERK</span><h3 data-i18n="node_health">Node-Status</h3></div></div>
+            <div class="panel-head"><div><span class="eyebrow" data-i18n="network_health">NETZWERK</span><h3 data-i18n="node_health">Node-Status</h3></div><button class="text-btn" data-goto="node" data-i18n="node_details">Node-Details</button></div>
             <div class="health-grid">
               <div><span data-i18n="core_version">Core</span><b id="healthCore">—</b></div>
               <div><span data-i18n="difficulty">Difficulty</span><b id="healthDifficulty">—</b></div>
@@ -88,6 +91,7 @@
             </div>
           </section>
         </div>
+        <section class="panel mining-discovery"><div class="mining-discovery-icon"><svg class="nav-icon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d='M3 21 15 9M9 3a12 12 0 0112 12M9 3l3 5 5 5 4 2'/></svg></div><div><h3 data-i18n="dashboard_mining">Mining entdecken</h3><p data-i18n="dashboard_mining_hint">SOLO-Pools und Hashrate-Angebote, getrennt von deiner Wallet.</p></div><button class="btn secondary" data-goto="mining" data-i18n="dashboard_mining">Mining entdecken</button></section>
       </section>
 
       <section class="view" id="view-wallet">
@@ -233,6 +237,18 @@
         </section>
       </section>
 
+      <section class="view" id="view-mining">
+        <div class="mining-intro panel"><div><span class="eyebrow" data-i18n="mining_network">Netzwerk & Tools</span><h2 data-i18n="mining_title">Mining &amp; Hashrate</h2><p data-i18n="mining_intro">Entdecke VMESH-Pools, verbinde deine eigene Mining-Hardware oder vergleiche Hashrate-Angebote. Diese Wallet startet kein Mining.</p></div><img src="../../assets/vmesh_coin.png" alt="VMESH"></div>
+        <p class="mining-notice" data-i18n="mining_privacy">Pools erhalten keine Wallet-Daten aus dieser App.</p>
+        <div class="section-head mining-section-head"><div><span class="eyebrow" data-i18n="mining_pool_label">MINING-POOLS</span><h2 data-i18n="mining_pool_title">Eigene Hardware verbinden</h2></div></div>
+        <div class="mining-pools"><article class="panel mining-pool-card"><span class="mining-tag" data-i18n="mining_mhp_tag">VARGA-TECH · SOLO</span><h3>MiningHashPool</h3><p data-i18n="mining_mhp">Multi-Coin-SOLO-Pool für BTC, BCH und VMESH. Nutze deine eigene VMESH-Empfangsadresse als Benutzername; optional mit Worker-Namen. V2 ist Beta, Anleitung und aktuellen Authority-Key prüfen.</p><div class="endpoint"><span data-i18n="mining_v1">Stratum V1</span><div class="endpoint-row"><code>stratum+tcp://mininghashpool.com:4663</code><button type="button" class="btn ghost" data-pool-copy="stratum+tcp://mininghashpool.com:4663" data-i18n="mining_copy">URI kopieren</button></div></div><div class="endpoint"><span data-i18n="mining_v2">Stratum V2 (Beta)</span><div class="endpoint-row"><code>stratum2+tcp://mininghashpool.com:5663/9bsDWEUxHdD4S7vNA6QZLcMiRsaGCQG93BpDBuFpwcqHqEVbs3h</code><button type="button" class="btn ghost" data-pool-copy="stratum2+tcp://mininghashpool.com:5663/9bsDWEUxHdD4S7vNA6QZLcMiRsaGCQG93BpDBuFpwcqHqEVbs3h" data-i18n="mining_copy">URI kopieren</button></div></div><button type="button" class="btn secondary ext" data-url="https://mininghashpool.com/connect/" data-i18n="mining_pool_guide">Pool-Anleitung ↗</button></article><article class="panel mining-pool-card"><span class="mining-tag" data-i18n="mining_merged_tag">VARGAMESH · MERGED SOLO</span><h3>MergedSOLO</h3><p data-i18n="mining_merged">BTC + VMESH Merged SOLO. Separate BTC- und VMESH-Adressen sowie die Auszahlungsregeln auf der Poolseite prüfen, bevor du den Miner verbindest.</p><div class="endpoint"><span data-i18n="mining_v1">Stratum V1</span><div class="endpoint-row"><code>stratum+tcp://mergedsolo.vargamesh.com:3950</code><button type="button" class="btn ghost" data-pool-copy="stratum+tcp://mergedsolo.vargamesh.com:3950" data-i18n="mining_copy">URI kopieren</button></div></div><button type="button" class="btn secondary ext" data-url="https://mergedsolo.vargamesh.com/" data-i18n="mining_pool_guide">Pool-Anleitung ↗</button></article><article class="panel mining-pool-card"><span class="mining-tag" data-i18n="mining_native_tag">VARGAMESH · SOLO</span><h3>VargaMesh SOLO</h3><p data-i18n="mining_native">Nativer VMESH-SOLO-Pool. Kopiere den Endpunkt und konfiguriere deine eigene Empfangsadresse am Miner.</p><div class="endpoint"><span data-i18n="mining_v1">Stratum V1</span><div class="endpoint-row"><code>stratum+tcp://vargamesh.com:3933</code><button type="button" class="btn ghost" data-pool-copy="stratum+tcp://vargamesh.com:3933" data-i18n="mining_copy">URI kopieren</button></div></div><button type="button" class="btn secondary ext" data-url="https://vargamesh.com/mining.html" data-i18n="mining_pool_guide">Pool-Anleitung ↗</button></article>
+        </div>
+        <div class="section-head mining-section-head"><div><span class="eyebrow" data-i18n="mining_provider_label">HASHRATE-ANBIETER</span><h2 data-i18n="mining_partner_title">Hashrate mieten oder anbieten</h2></div></div>
+        <div class="mining-providers"><article class="panel mining-provider"><span class="mining-tag" data-i18n="mining_operator">EIGENES PROJEKT · EXTERN</span><h3>MiningHashRent</h3><p data-i18n="mining_rent_desc">Varga-Tech Marktplatz: SHA-256d-Hashrate mieten oder eigene ASIC-Miner zur Vermietung anbieten. Preis, Gebühren, Laufzeit und Poolwahl beim Anbieter prüfen.</p><button type="button" class="btn secondary ext" data-url="https://mininghashrent.de/" data-i18n="mining_provider_open">Anbieter öffnen ↗</button></article><article class="panel mining-provider affiliate-card"><span class="mining-tag affiliate-tag" data-i18n="mining_affiliate">WERBUNG · AFFILIATE-LINK</span><h3>Power Mining</h3><p data-i18n="mining_power_desc">Externer Hashrate-Anbieter. Ein Kauf oder eine Miete kostet Geld; eine Blockbelohnung ist nicht garantiert. Der Link enthält den Varga-Tech-Referral-Code.</p><button type="button" class="btn secondary ext" data-url="https://hashrate.powermining.io/?ref=X1DYTE4J" data-i18n="mining_provider_open">Anbieter öffnen ↗</button></article></div>
+        <p class="mining-notice affiliate-disclosure" data-i18n="mining_affiliate_note">Varga-Tech kann für Käufe über diesen Link eine Provision erhalten.</p>
+        <p class="warning-box" data-i18n="mining_risk">SOLO-Mining ist stark schwankend. Keine garantierten Erträge.</p>
+      </section>
+
       <section class="view" id="view-node">
         <div class="section-head"><div><span class="eyebrow" data-i18n="eyebrow_full_node">FULL NODE</span><h2 data-i18n="node_network">Node & Netzwerk</h2><p data-i18n="node_hint">Status deines lokalen VargaMesh Core und der verbundenen Peers.</p></div><div class="row"><button class="btn secondary" id="dataDirBtn" data-i18n="open_data_dir">Datenordner</button><button class="btn secondary" id="debugLogBtn">debug.log</button></div></div>
         <div class="metric-grid node-metrics"><article class="metric-card"><span data-i18n="block_height">Blockhöhe</span><strong id="nodeBlocks">—</strong><small id="nodeHeaders">—</small></article><article class="metric-card"><span data-i18n="peers">Peers</span><strong id="nodePeers">—</strong><small id="nodePeerSplit">—</small></article><article class="metric-card"><span data-i18n="mempool">Mempool</span><strong id="nodeMempool">—</strong><small id="nodeMempoolBytes">—</small></article><article class="metric-card"><span data-i18n="network_hash">Netzwerk-Hashrate</span><strong id="nodeHashrate">—</strong><small id="nodeDifficulty">—</small></article></div>
@@ -255,7 +271,7 @@
           </section>
           <section class="panel settings-panel"><h3 data-i18n="background_mode">Hintergrund & Tray</h3><label class="check"><input id="closeToTray" type="checkbox"><span data-i18n="close_to_tray">Beim Schließen im Tray weiterlaufen</span></label><label class="check"><input id="minimizeToTray" type="checkbox"><span data-i18n="minimize_to_tray">Beim Minimieren ins Tray</span></label><label class="check"><input id="startMinimized" type="checkbox"><span data-i18n="start_minimized">VargaMesh Desktop minimiert starten</span></label><label class="check"><input id="launchAtLogin" type="checkbox"><span data-i18n="launch_at_login">Mit Windows starten (im Hintergrund)</span></label><p class="muted small" data-i18n="tray_note">Solange VargaMesh Desktop im Tray läuft, bleibt der lokale Core aktiv. Über „Beenden und Core stoppen“ wird sauber beendet.</p></section>
         </div>
-        <section class="panel about-panel"><img src="../../assets/vmesh_mark.png" alt="VargaMesh"><div><span class="eyebrow">VARGAMESH</span><h3>VargaMesh Desktop <span id="aboutVersion"></span></h3><p data-i18n="about_text">Lokale Full-Node-Wallet für Windows x64. Private Schlüssel und Signaturen bleiben in VargaMesh Core.</p><div class="link-row"><button class="text-btn ext" data-url="https://vargacoin.com/"><span data-i18n="website">Website</span> ↗</button><button class="text-btn ext" data-url="https://mempool.vargacoin.com/"><span data-i18n="explorer">Explorer</span> ↗</button><button class="text-btn ext" data-url="https://github.com/ati1993de/vargamesh-desktop">GitHub ↗</button><button class="text-btn ext" data-url="https://www.npmjs.com/package/@vargamesh/wallet-sdk">Wallet SDK ↗</button></div></div></section>
+        <section class="panel about-panel"><img src="../../assets/vmesh_mark.png" alt="VargaMesh"><div><span class="eyebrow">VARGAMESH</span><h3>VargaMesh Desktop <span id="aboutVersion"></span></h3><p data-i18n="about_text">Lokale Full-Node-Wallet für Windows x64. Private Schlüssel und Signaturen bleiben in VargaMesh Core.</p><div class="link-row"><button class="text-btn ext" data-url="https://vargamesh.com/"><span data-i18n="website">Website</span> ↗</button><button class="text-btn ext" data-url="https://mempool.vargamesh.com/"><span data-i18n="explorer">Explorer</span> ↗</button><button class="text-btn ext" data-url="https://github.com/ati1993de/vargamesh-desktop">GitHub ↗</button><button class="text-btn ext" data-url="https://www.npmjs.com/package/@vargamesh/wallet-sdk">Wallet SDK ↗</button></div></div></section>
       </section>
     </main>
   </div>

@@ -17,9 +17,16 @@
 
 VargaMesh Desktop is the graphical full-node client for running a local VargaMesh node and managing a self-custody VMESH wallet on supported desktop platforms. It is an Electron interface around the real **VargaMesh Core** daemon: private keys, signing, blockchain validation and P2P networking remain inside Core.
 
-> **Desktop source:** v0.7.3 · [Latest published downloads](https://github.com/ati1993de/vargamesh-desktop/releases/latest)
+> **Desktop source:** v0.8.0 · [Latest published downloads](https://github.com/ati1993de/vargamesh-desktop/releases/latest)
 >
 > **Bundled Core:** VargaMesh Core v0.3.3
+
+## v0.8.0 – Portfolio & Mining
+
+- Redesigned wallet overview with a balance visibility control, light/dark cockpit and grouped navigation.
+- Dedicated mining directory with copyable VMESH Stratum endpoints and browser guides for MiningHashPool, MergedSOLO and VargaMesh SOLO.
+- MiningHashRent and a clearly disclosed Power Mining affiliate link; no automatic mining, purchases or wallet-data sharing.
+- German, English, Russian and Simplified Chinese; bundled Core v0.3.3 remains unchanged.
 
 ## v0.7.3 – Core security and startup reliability (28 December 2026)
 
@@ -124,12 +131,12 @@ Use the official GitHub Releases page:
 Release assets:
 
 ```text
-VargaMesh-Desktop-v0.7.3-Windows-x64-Setup.exe
-VargaMesh-Desktop-v0.7.3-Windows-x64-Portable.zip
-VargaMesh-Desktop-v0.7.3-macOS-x64.dmg
-VargaMesh-Desktop-v0.7.3-macOS-x64.zip
-VargaMesh-Desktop-v0.7.3-macOS-arm64.dmg
-VargaMesh-Desktop-v0.7.3-macOS-arm64.zip
+VargaMesh-Desktop-v0.8.0-Windows-x64-Setup.exe
+VargaMesh-Desktop-v0.8.0-Windows-x64-Portable.zip
+VargaMesh-Desktop-v0.8.0-macOS-x64.dmg
+VargaMesh-Desktop-v0.8.0-macOS-x64.zip
+VargaMesh-Desktop-v0.8.0-macOS-arm64.dmg
+VargaMesh-Desktop-v0.8.0-macOS-arm64.zip
 
 SHA256SUMS
 SHA256SUMS-macOS-x64
@@ -343,8 +350,8 @@ Before importing private keys, restoring wallets or performing legacy migration,
 PowerShell example:
 
 ```powershell
-Get-FileHash .\VargaMesh-Desktop-v0.7.3-Windows-x64-Setup.exe -Algorithm SHA256
-Get-FileHash .\VargaMesh-Desktop-v0.7.3-Windows-x64-Portable.zip -Algorithm SHA256
+Get-FileHash .\VargaMesh-Desktop-v0.8.0-Windows-x64-Setup.exe -Algorithm SHA256
+Get-FileHash .\VargaMesh-Desktop-v0.8.0-Windows-x64-Portable.zip -Algorithm SHA256
 ```
 
 Compare the resulting values with `SHA256SUMS` from the same GitHub release.
@@ -384,8 +391,8 @@ npm run build:linux-wine
 The build script downloads the official VargaMesh Core Windows x64 release, preserves its complete runtime directory, performs project checks and builds:
 
 ```text
-dist/VargaMesh-Desktop-v0.7.3-Windows-x64-Setup.exe
-dist/VargaMesh-Desktop-v0.7.3-Windows-x64-Portable.zip
+dist/VargaMesh-Desktop-v0.8.0-Windows-x64-Setup.exe
+dist/VargaMesh-Desktop-v0.8.0-Windows-x64-Portable.zip
 dist/SHA256SUMS
 ```
 

@@ -219,7 +219,7 @@ function renderMarket(){
     metaEl.title=quote.fetchedAt?`${tr("market_updated")}: ${new Intl.DateTimeFormat(currentLocale(),{dateStyle:"short",timeStyle:"medium"}).format(new Date(quote.fetchedAt))}`:"";
   }
 
-  const walletValue=state.activeWallet&&quote?balanceValues().trusted*Number(quote.price):null;
+  const walletValue=state.activeWallet&&state.wallet&&quote?balanceValues().trusted*Number(quote.price):null;
   $("dashWalletValue").textContent=walletValue==null?"—":`≈ ${formatUSDTValue(walletValue)} · NestEx`;
   $("walletBalanceValue").textContent=walletValue==null?"—":`≈ ${formatUSDTValue(walletValue)} · ${tr("market_estimate_note")}`;
 }
@@ -255,7 +255,12 @@ function applyTheme(){ document.documentElement.dataset.theme=state.settings.the
 
 function setView(name){
   $$('.view').forEach(v=>v.classList.toggle('active',v.id===`view-${name}`));
-  $$('.nav-item').forEach(b=>b.classList.toggle('active',b.dataset.view===name));
+  $$('.nav-item').forEach(b=>{
+    const active=b.dataset.view===name;
+    b.classList.toggle('active',active);
+    if(active)b.setAttribute('aria-current','page');else b.removeAttribute('aria-current');
+  });
+  document.querySelector('.main').scrollTop=0;
   const btn=document.querySelector(`.nav-item[data-view="${name}"]`); $("pageTitle").textContent=btn?.querySelector('b')?.textContent||name;
   if(name==='transactions') loadTransactions(true);
   if(name==='node') loadNodeExtras();
@@ -276,7 +281,7 @@ async function refreshCore(){
 }
 
 function renderCore(){
-  const c=state.core||{}; const progress=Math.max(0,Math.min(1,Number(c.verificationprogress||0)));
+  const c=state.core||{}; if(state.core) $("coreText").textContent=c.running?"Core "+(c.blocks ?? tr("online")):tr("core_offline"); const progress=Math.max(0,Math.min(1,Number(c.verificationprogress||0)));
   $("dashBlocks").textContent=c.running?formatNumber(c.blocks,0):'—'; $("dashHeaders").textContent=c.running?`${formatNumber(c.headers,0)} ${tr('headers')}`:'—';
   $("dashSync").textContent=c.running?`${(progress*100).toFixed(progress>.9999?2:1)} %`:'—'; $("syncBar").style.width=`${progress*100}%`;
   $("dashPeers").textContent=c.running?formatNumber(c.connections,0):'—'; $("dashConnections").textContent=c.running?`${c.connections_in||0} ${tr('inbound')} / ${c.connections_out||0} ${tr('outbound')}`:'—';
@@ -313,8 +318,12 @@ async function refreshWallet(){
 
 function renderWallet(){
   const name=state.activeWallet||'—', info=state.wallet?.info||{}, b=balanceValues();
-  $("walletName").textContent=name; $("sendWalletName").textContent=name; $("walletBalance").textContent=formatVMESH(b.trusted); $("dashBalance").textContent=formatVMESH(b.trusted);
-  $("walletPending").textContent=`${formatVMESH(b.pending)} ${tr('pending')} · ${formatVMESH(b.immature)} ${tr('immature')}`; $("dashUnconfirmed").textContent=`${formatVMESH(b.pending)} ${tr('pending')}`;
+  const loaded=!!state.activeWallet&&!!state.wallet;
+  $("walletName").textContent=name; $("sendWalletName").textContent=name; $("walletBalance").textContent=loaded?formatVMESH(b.trusted):"-"; $("dashBalance").textContent=loaded?formatVMESH(b.trusted):"-";
+  const privacy=$("balancePrivacyBtn"), hiding=!!state.settings.hideBalances;
+  privacy.setAttribute("aria-pressed",String(hiding));privacy.title=tr(hiding?"balance_show":"balance_privacy");privacy.setAttribute("aria-label",privacy.title);
+  $("hideBalances").checked=hiding;
+  $("walletPending").textContent=`${formatVMESH(b.pending)} ${tr('pending')} · ${formatVMESH(b.immature)} ${tr('immature')}`; $("dashUnconfirmed").textContent=loaded?`${formatVMESH(b.pending)} ${tr('pending')}`:"-";
   const encrypted=info.unlocked_until!==undefined;
   const unlocked=encrypted&&info.unlocked_until>Math.floor(Date.now()/1000);
   $("walletEncryption").textContent=encrypted?(unlocked?tr('wallet_encrypted_unlocked'):tr('wallet_encrypted_locked')):(state.activeWallet?tr('wallet_unencrypted'):'—');
@@ -326,19 +335,23 @@ function renderWallet(){
   renderMarket();
 }
 
+function transactionLabel(category){
+  const keys={generate:"tx_generate",immature:"tx_immature",orphan:"tx_orphan",receive:"tx_receive",send:"tx_send"};
+  return Object.hasOwn(keys,category)?tr(keys[category]):String(category||tr("tx_other"));
+}
 function renderTransactions(target,rows){
   target.innerHTML='';
   if(!rows.length){ const trr=document.createElement('tr');trr.innerHTML='<td colspan="5" class="muted">—</td>';target.appendChild(trr);return; }
   rows.forEach(tx=>{
     const amount=Number(tx.amount||0), row=document.createElement('tr');
-    row.innerHTML=`<td>${formatDate(tx.time||tx.timereceived)}</td><td>${escapeHtml(tx.category||'—')}</td><td><code title="${escapeAttr(tx.txid||'')}">${shortHash(tx.txid||'',10)}</code></td><td class="${amount>=0?'tx-amount positive':'tx-amount negative'}">${formatVMESH(amount)}</td><td>${tx.confirmations??0}</td>`;
+    row.innerHTML=`<td>${formatDate(tx.time||tx.timereceived)}</td><td>${escapeHtml(transactionLabel(tx.category))}</td><td><code title="${escapeAttr(tx.txid||'')}">${shortHash(tx.txid||'',10)}</code></td><td class="${amount>=0?'tx-amount positive':'tx-amount negative'}">${formatVMESH(amount)}</td><td>${tx.confirmations??0}</td>`;
     target.appendChild(row);
   });
 }
 function renderRecent(rows){
   const el=$("recentTransactions"); el.innerHTML='';
   if(!rows.length){el.textContent=tr('no_transactions');el.className='transaction-list empty-state';return;} el.className='transaction-list';
-  rows.slice(0,5).forEach(tx=>{const amount=Number(tx.amount||0),d=document.createElement('div');d.className='tx-mini';d.innerHTML=`<div class="tx-icon">${amount>=0?'↙':'↗'}</div><div><b>${escapeHtml(tx.category||tr('transaction'))}</b><small>${formatDate(tx.time||tx.timereceived)} · ${shortHash(tx.txid||'',7)}</small></div><div class="tx-amount ${amount>=0?'positive':'negative'}"><b>${formatVMESH(amount)}</b><small>${tx.confirmations??0} conf</small></div>`;el.appendChild(d);});
+  rows.slice(0,5).forEach(tx=>{const amount=Number(tx.amount||0),d=document.createElement('div');d.className='tx-mini';d.innerHTML=`<div class="tx-icon">${amount>=0?'↙':'↗'}</div><div><b>${escapeHtml(transactionLabel(tx.category))}</b><small>${formatDate(tx.time||tx.timereceived)} · ${shortHash(tx.txid||'',7)}</small></div><div class="tx-amount ${amount>=0?'positive':'negative'}"><b>${formatVMESH(amount)}</b><small>${tx.confirmations??0} conf</small></div>`;el.appendChild(d);});
 }
 async function loadTransactions(showErrors=true){ if(!state.activeWallet)return; try{state.transactions=unwrap(await api.transactions(state.activeWallet,state.settings.txPageSize,0))||[];renderTransactions($("txBody"),state.transactions);renderRecent(state.transactions);}catch(err){if(showErrors)showToast(err.message,true);} }
 async function loadUtxos(){ if(!state.activeWallet)return; try{const rows=unwrap(await api.unspent(state.activeWallet))||[];const body=$("utxoBody");body.innerHTML='';if(!rows.length){body.innerHTML='<tr><td colspan="5" class="muted">—</td></tr>';return;}rows.slice(0,200).forEach(u=>{const r=document.createElement('tr');r.innerHTML=`<td><code title="${escapeAttr(u.txid||'')}">${shortHash(u.txid||'',9)}</code></td><td>${u.vout??'—'}</td><td>${formatVMESH(u.amount)}</td><td>${u.confirmations??0}</td><td><code>${escapeHtml(u.address||'—')}</code></td>`;body.appendChild(r);});}catch(err){showToast(err.message,true);} }
@@ -738,6 +751,15 @@ function bind(){
   for(const key of ["notificationsEnabled","notifyReceived","notifyConfirmed","notifySync","notificationShowAmounts"]){
     $(key).onchange=e=>saveSettings({[key]:e.target.checked});
   }
+  $("balancePrivacyBtn").onclick=async()=>{
+    $("balancePrivacyBtn").disabled=true;
+    try{await saveSettings({hideBalances:!state.settings.hideBalances});}
+    finally{$("balancePrivacyBtn").disabled=false;}
+  };
+  $$('[data-pool-copy]').forEach(b=>b.onclick=async()=>{
+    try{unwrap(await api.copy(b.dataset.poolCopy));showToast(tr("mining_copied"));}
+    catch(err){showToast(err.message,true);}
+  });
   $$('.ext').forEach(b=>b.onclick=async()=>{try{unwrap(await api.openExternal(b.dataset.url));}catch(err){showToast(err.message,true);}});
 }
 
@@ -747,7 +769,7 @@ async function init(){
     state.appInfo=unwrap(await api.appInfo());state.settings=unwrap(await api.getSettings());state.activeWallet=state.settings.activeWallet;$("versionText").textContent=`VargaMesh Desktop v${state.appInfo.version}`;$("aboutVersion").textContent=`v${state.appInfo.version}`;$("languageSelect").value=state.settings.language;$("themeSelect").value=state.settings.theme;$("hideBalances").checked=state.settings.hideBalances;$("marketDataEnabled").checked=state.settings.marketDataEnabled!==false;$("confirmSend").checked=true;$("confirmSend").disabled=true;$("autoLock").value=String(state.settings.autoLockSeconds);$("closeToTray").checked=state.settings.closeToTray;$("minimizeToTray").checked=state.settings.minimizeToTray;$("startMinimized").checked=state.settings.startMinimized;$("launchAtLogin").checked=state.settings.launchAtLogin;
     for(const key of ["notificationsEnabled","notifyReceived","notifyConfirmed","notifySync","notificationShowAmounts"])
       $(key).checked=!!state.settings[key];
-    applyTheme();applyI18n();void refreshMarket(true);state.marketTimer=setInterval(()=>{void refreshMarket(false);},60_000);unwrap(await api.startCore());await refreshCore();await estimateFee();state.timer=setInterval(refreshCore,5000);}catch(err){
+    applyTheme();applyI18n();renderWallet();void refreshMarket(true);state.marketTimer=setInterval(()=>{void refreshMarket(false);},60_000);unwrap(await api.startCore());await refreshCore();await estimateFee();state.timer=setInterval(refreshCore,5000);}catch(err){
     showToast(err.message,true);
     $("coreDot").className='dot error';
     $("coreText").textContent=tr('core_error');

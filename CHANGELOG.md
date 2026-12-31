@@ -1,5 +1,11 @@
 # Changelog
 
+## [0.8.0] - 2026-12-31
+
+- Modern portfolio and network cockpit, balance visibility control and translated transaction categories.
+- Mining directory with VMESH pool endpoints, official connection guides, MiningHashRent and clearly labelled Power Mining affiliate link.
+- Four-language UI; no change to wallet formats, keys, Core or payout rules.
+
 ## [0.7.3] - 2026-12-28
 
 - Bundle Core v0.3.3 for Windows and macOS and update Electron and wallet dependencies.
